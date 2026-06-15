@@ -1,0 +1,33 @@
+# Changelog
+
+Generate a CHANGELOG.md entry from git history since the last release tag.
+
+Run these commands:
+1. git tag --sort=-version:refname | head -1
+   This gives the last release tag.
+2. git log <last-tag>..HEAD --oneline --no-merges
+
+Generate CHANGELOG.md content in Keep a Changelog format:
+
+## [Unreleased] - {today's date}
+
+### Added
+[New features — commits with: feat, add, new, implement]
+
+### Changed
+[Changes to existing functionality — commits with: update, change, improve, refactor]
+
+### Deprecated
+[Features soon to be removed — commits with: deprecat]
+
+### Removed
+[Removed features — commits with: remove, delete, drop]
+
+### Fixed
+[Bug fixes — commits with: fix, bug, patch, resolve]
+
+### Security
+[Security fixes — commits with: security, vuln, CVE, auth]
+
+Skip any category with no relevant commits.
+Write user-facing descriptions, not developer jargon.

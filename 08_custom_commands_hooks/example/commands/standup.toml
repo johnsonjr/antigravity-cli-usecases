@@ -1,0 +1,20 @@
+# Standup
+
+Generate a daily standup report from recent git activity.
+
+Run these shell commands:
+1. git log --since="yesterday" --author="$(git config user.name)" --oneline
+2. git status --short
+
+Based on the output, generate a standup in this format:
+
+**✅ Yesterday**
+[Bullet points of completed work, based on commit messages. Be specific.]
+
+**📋 Today**
+[2-3 logical next steps based on what was done and current git status]
+
+**🚧 Blockers**
+[Any TODO/FIXME comments added in recent commits, or "None"]
+
+Keep each section concise — 3 bullet points max.
